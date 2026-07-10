@@ -2067,6 +2067,14 @@ run_chain(OperatorChain<tenzir2::TableSlice, tenzir2::TableSlice> chain,
           PipeId id, ExecCtx& exec_ctx, caf::actor_system& sys, DiagHandler& dh)
   -> Task<void>;
 
+template auto
+run_chain(OperatorChain<tenzir2::TableSlice, void> chain,
+          Box<Pull<OperatorMsg<tenzir2::TableSlice>>> pull_upstream,
+          Box<Push<OperatorMsg<void>>> push_downstream,
+          Receiver<FromControl> from_control, Sender<ToControl> to_control,
+          PipeId id, ExecCtx& exec_ctx, caf::actor_system& sys, DiagHandler& dh)
+  -> Task<void>;
+
 /// Run a potentially-open pipeline without external control.
 template <class Output>
   requires(not std::same_as<Output, void>)
